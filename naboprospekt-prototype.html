@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Naboprospekt — Thorvald Meyers gate 43</title>
+<style>
+  :root {
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --border: #E5E7EB;
+    --border-strong: #D1D5DB;
+    --text: #111827;
+    --text-muted: #6B7280;
+    --text-faint: #9CA3AF;
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+    --primary-soft: #EFF6FF;
+    --success: #059669;
+    --success-soft: #ECFDF5;
+    --warn: #B45309;
+    --warn-soft: #FFFBEB;
+    --danger: #DC2626;
+    --danger-soft: #FEF2F2;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 28px 60px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: linear-gradient(135deg, #2563EB, #7C3AED);
+  }
+  .topbar-right {
+    display: flex; gap: 10px; align-items: center;
+    color: var(--text-muted); font-size: 13px;
+  }
+  .user-chip {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px 6px 6px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .avatar {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #E0E7FF; color: #4338CA;
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 600;
+  }
+
+  /* Context header */
+  .context {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .context h1 {
+    margin: 0 0 4px;
+    font-size: 22px; letter-spacing: -0.02em; font-weight: 700;
+  }
+  .context .sub {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .context-facts {
+    display: flex; gap: 28px;
+    padding-top: 14px;
+  }
+  .fact .label {
+    color: var(--text-faint);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .fact .value {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* Summary cards */
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card .label {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .card .value {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .card.accent .value { color: var(--primary); }
+  .card.success .value { color: var(--success); }
+  .card.warn .value { color: var(--warn); }
+
+  /* Main layout */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 18px;
+    align-items: start;
+  }
+
+  /* Table card */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-title {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .toolbar {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .search {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 13px;
+    min-width: 220px;
+  }
+  .search input {
+    flex: 1; border: 0; outline: 0; font-size: 13px;
+    background: transparent; color: var(--text);
+  }
+  .search svg { color: var(--text-faint); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .btn:hover { border-color: var(--border-strong); background: #FAFAFA; }
+  .btn.primary {
+    background: var(--primary); color: white; border-color: var(--primary);
+  }
+  .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+  /* Filter row */
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    background: #FAFBFC;
+    flex-wrap: wrap;
+  }
+  .chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--primary-soft);
+    border-color: #BFDBFE;
+    color: var(--primary);
+    font-weight: 500;
+  }
+  .chip .count {
+    margin-left: 4px;
+    opacity: 0.7;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    background: #FAFBFC;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #F3F4F6;
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: #FAFBFC; }
+
+  .unit-col {
+    font-weight: 600;
+    color: var(--text);
+    width: 70px;
+  }
+  .owner-cell {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .owner-name { font-weight: 500; }
+  .owner-meta { font-size: 12px; color: var(--text-muted); }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .status-badge.ok {
+    color: var(--success);
+    background: var(--success-soft);
+    border-color: #A7F3D0;
+  }
+  .status-badge.reserved {
+    color: var(--warn);
+    background: var(--warn-soft);
+    border-color: #FDE68A;
+  }
+  .status-badge.excluded {
+    color: var(--text-muted);
+    background: #F3F4F6;
+    border-color: var(--border);
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor;
+  }
+
+  input[type="checkbox"] {
+    width: 15px; height: 15px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  /* Right panel — letter preview */
+  .letter-preview {
+    position: sticky;
+    top: 24px;
+  }
+  .letter-panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .letter-tabs {
+    display: flex; gap: 4px;
+    padding: 10px 18px 0;
+  }
+  .letter-tab {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .letter-tab.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .letter-page {
+    margin: 14px 18px 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 26px 28px;
+    font-size: 12px;
+    line-height: 1.6;
+    min-height: 420px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .letter-page .from-block {
+    font-size: 10.5px; color: var(--text-muted);
+    margin-bottom: 22px;
+    border-bottom: 1px solid #F3F4F6;
+    padding-bottom: 10px;
+  }
+  .letter-page .to-block {
+    margin-bottom: 20px;
+    font-size: 11.5px;
+  }
+  .letter-page .date {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-bottom: 18px;
+  }
+  .letter-page h3 {
+    font-size: 14px;
+    margin: 0 0 14px;
+    font-weight: 700;
+  }
+  .letter-page p { margin: 0 0 10px; }
+  .letter-page .price-highlight {
+    background: var(--primary-soft);
+    border-left: 3px solid var(--primary);
+    padding: 10px 12px;
+    margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .letter-page .signature {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid #F3F4F6;
+  }
+  .letter-page .footnote {
+    margin-top: 18px;
+    font-size: 9.5px;
+    color: var(--text-faint);
+    line-height: 1.5;
+  }
+
+  /* Compliance */
+  .compliance {
+    margin: 18px 0 0;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .compliance strong { color: var(--text); }
+  .compliance-icon {
+    flex: 0 0 auto;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--success-soft);
+    color: var(--success);
+    display: grid; place-items: center;
+  }
+
+  @media (max-width: 1100px) {
+    .main { grid-template-columns: 1fr; }
+    .letter-preview { position: static; }
+    .summary { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span>Naboprospekt</span>
+      <span style="font-weight:400;color:var(--text-faint);font-size:13px;">— automatisert nabomarkedsføring</span>
+    </div>
+    <div class="topbar-right">
+      <span>Demo · sanitized data</span>
+      <div class="user-chip">
+        <div class="avatar">KN</div>
+        <span>Kari Nordstrand &middot; Privatmegleren Grünerløkka</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context: the recent sale -->
+  <div class="context">
+    <div>
+      <h1>Sameiet Thorvald Meyers gate 43</h1>
+      <div class="sub">0555 Oslo &middot; 24 seksjoner &middot; Hentet fra eiendomsverdi.no + Kartverket 18. apr 2026</div>
+      <div class="context-facts">
+        <div class="fact">
+          <div class="label">Solgt seksjon</div>
+          <div class="value">Seksjon 7 &middot; 2(3) roms, 54 m²</div>
+        </div>
+        <div class="fact">
+          <div class="label">Salgspris</div>
+          <div class="value">6 450 000 kr</div>
+        </div>
+        <div class="fact">
+          <div class="label">Salgsdato</div>
+          <div class="value">11. apr 2026</div>
+        </div>
+        <div class="fact">
+          <div class="label">Ansvarlig megler</div>
+          <div class="value">Kari Nordstrand</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;">
+      <button class="btn primary">Generer 18 brev (PDF)</button>
+      <button class="btn">Eksporter CSV for mail-merge</button>
+      <button class="btn">Send via Posten Svarput</button>
+    </div>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="summary">
+    <div class="card">
+      <div class="label">Seksjoner totalt</div>
+      <div class="value">24</div>
+    </div>
+    <div class="card accent">
+      <div class="label">Klar for utsendelse</div>
+      <div class="value">18</div>
+    </div>
+    <div class="card warn">
+      <div class="label">Reservert mot markedsføring</div>
+      <div class="value">4</div>
+    </div>
+    <div class="card">
+      <div class="label">Ekskludert (egen + kjøper)</div>
+      <div class="value">2</div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- Table -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Naboer i sameiet</div>
+        <div class="toolbar">
+          <div class="search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input placeholder="Søk navn eller seksjon" />
+          </div>
+          <button class="btn">Kolonner</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="chip active">Alle<span class="count">24</span></div>
+        <div class="chip">Klar<span class="count">18</span></div>
+        <div class="chip">Reservert<span class="count">4</span></div>
+        <div class="chip">Ekskludert<span class="count">2</span></div>
+        <div class="chip">Eier-skifte siste 12 mnd<span class="count">3</span></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36px;"><input type="checkbox" checked /></th>
+            <th>Seksjon</th>
+            <th>Hjemmelshaver</th>
+            <th>Type</th>
+            <th>m²</th>
+            <th>Siste omsetning</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">1</td>
+            <td><div class="owner-cell"><div class="owner-name">Astrid Berg</div><div class="owner-meta">Eier siden 2019</div></div></td>
+            <td>Bolig</td>
+            <td>78</td>
+            <td>4 950 000 kr &middot; 2019</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">2</td>
+            <td><div class="owner-cell"><div class="owner-name">Magnus Andersen</div><div class="owner-meta">Eier siden 2021</div></div></td>
+            <td>Bolig</td>
+            <td>54</td>
+            <td>5 850 000 kr &middot; 2021</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" /></td>
+            <td class="unit-col">3</td>
+            <td><div class="owner-cell"><div class="owner-name">Ingrid Johansen</div><div class="owner-meta">Reservasjonsregisteret</div></div></td>
+            <td>Bolig</td>
+            <td>72</td>
+            <td>4 650 000 kr &middot; 2017</td>
+            <td><span class="status-badge reserved"><span class="dot"></span>Reservert</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">4</td>
+            <td><div class="owner-cell"><div class="owner-name">Lars Pedersen &amp; Sofie Larsen</div><div class="owner-meta">Eier siden 2015</div></div></td>
+            <td>Bolig</td>
+            <td>92</td>
+            <td>3 950 000 kr &middot; 2015</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">5</td>
+            <td><div class="owner-cell"><div class="owner-name">Erik Olsen</div><div class="owner-meta">Eier siden 2023</div></div></td>
+            <td>Bolig</td>
+            <td>48</td>
+            <td>5 200 000 kr &middot; 2023</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">6</td>
+            <td><div class="owner-cell"><div class="owner-name">Marit Kristiansen</div><div class="owner-meta">Eier siden 2018</div></div></td>
+            <td>Bolig</td>
+            <td>66</td>
+            <td>4 300 000 kr &middot; 2018</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr style="opacity:0.55;">
+            <td><input type="checkbox" disabled /></td>
+            <td class="unit-col">7</td>
+            <td><div class="owner-cell"><div class="owner-name">— ny kjøper —</div><div class="owner-meta">Solgt 11. apr 2026</div></div></td>
+            <td>Bolig</td>
+            <td>54</td>
+            <td>6 450 000 kr &middot; 2026</td>
+            <td><span class="status-badge excluded"><span class="dot"></span>Ekskludert</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">8</td>
+            <td><div class="owner-cell"><div class="owner-name">Per Thomassen</div><div class="owner-meta">Eier siden 2020</div></div></td>
+            <td>Bolig</td>
+            <td>58</td>
+            <td>5 400 000 kr &middot; 2020</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">9</td>
+            <td><div class="owner-cell"><div class="owner-name">Ole Hansen</div><div class="owner-meta">Eier siden 2022</div></div></td>
+            <td>Bolig</td>
+            <td>81</td>
+            <td>6 200 000 kr &middot; 2022</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" /></td>
+            <td class="unit-col">10</td>
+            <td><div class="owner-cell"><div class="owner-name">Kari Nordmann</div><div class="owner-meta">Reservasjonsregisteret</div></div></td>
+            <td>Bolig</td>
+            <td>64</td>
+            <td>4 850 000 kr &middot; 2019</td>
+            <td><span class="status-badge reserved"><span class="dot"></span>Reservert</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">11</td>
+            <td><div class="owner-cell"><div class="owner-name">Nina Solberg</div><div class="owner-meta">Eier siden 2024</div></div></td>
+            <td>Bolig</td>
+            <td>52</td>
+            <td>5 650 000 kr &middot; 2024</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">12</td>
+            <td><div class="owner-cell"><div class="owner-name">Håkon Rygg</div><div class="owner-meta">Eier siden 2016</div></div></td>
+            <td>Bolig</td>
+            <td>74</td>
+            <td>3 800 000 kr &middot; 2016</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">13</td>
+            <td><div class="owner-cell"><div class="owner-name">Elisabeth Moen</div><div class="owner-meta">Eier siden 2020</div></div></td>
+            <td>Bolig</td>
+            <td>56</td>
+            <td>4 700 000 kr &middot; 2020</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">14</td>
+            <td><div class="owner-cell"><div class="owner-name">Trond Lie</div><div class="owner-meta">Eier siden 2014</div></div></td>
+            <td>Bolig</td>
+            <td>86</td>
+            <td>3 400 000 kr &middot; 2014</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" /></td>
+            <td class="unit-col">15</td>
+            <td><div class="owner-cell"><div class="owner-name">AS Meyers Eiendom</div><div class="owner-meta">Nærings-hjemmelshaver</div></div></td>
+            <td>Bolig (utleid)</td>
+            <td>62</td>
+            <td>5 000 000 kr &middot; 2018</td>
+            <td><span class="status-badge reserved"><span class="dot"></span>Reservert</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">16</td>
+            <td><div class="owner-cell"><div class="owner-name">Mette Halvorsen</div><div class="owner-meta">Eier siden 2021</div></div></td>
+            <td>Bolig</td>
+            <td>70</td>
+            <td>5 750 000 kr &middot; 2021</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">17</td>
+            <td><div class="owner-cell"><div class="owner-name">Fredrik Haugen</div><div class="owner-meta">Eier siden 2025</div></div></td>
+            <td>Bolig</td>
+            <td>49</td>
+            <td>5 900 000 kr &middot; 2025</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">18</td>
+            <td><div class="owner-cell"><div class="owner-name">Silje Berntsen</div><div class="owner-meta">Eier siden 2019</div></div></td>
+            <td>Bolig</td>
+            <td>68</td>
+            <td>4 550 000 kr &middot; 2019</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">19</td>
+            <td><div class="owner-cell"><div class="owner-name">Kjell Arne Dahl</div><div class="owner-meta">Eier siden 2013</div></div></td>
+            <td>Bolig</td>
+            <td>94</td>
+            <td>3 100 000 kr &middot; 2013</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">20</td>
+            <td><div class="owner-cell"><div class="owner-name">Anne-Kristine Viken</div><div class="owner-meta">Eier siden 2022</div></div></td>
+            <td>Bolig</td>
+            <td>55</td>
+            <td>5 500 000 kr &middot; 2022</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">21</td>
+            <td><div class="owner-cell"><div class="owner-name">Bjørn Opsahl</div><div class="owner-meta">Eier siden 2017</div></div></td>
+            <td>Bolig</td>
+            <td>60</td>
+            <td>4 100 000 kr &middot; 2017</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+          <tr style="opacity:0.55;">
+            <td><input type="checkbox" disabled /></td>
+            <td class="unit-col">22</td>
+            <td><div class="owner-cell"><div class="owner-name">Kari Nordstrand</div><div class="owner-meta">Egen bolig (megler)</div></div></td>
+            <td>Bolig</td>
+            <td>58</td>
+            <td>5 300 000 kr &middot; 2020</td>
+            <td><span class="status-badge excluded"><span class="dot"></span>Ekskludert</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" /></td>
+            <td class="unit-col">23</td>
+            <td><div class="owner-cell"><div class="owner-name">Morten Ek</div><div class="owner-meta">Reservasjonsregisteret</div></div></td>
+            <td>Bolig</td>
+            <td>75</td>
+            <td>4 400 000 kr &middot; 2018</td>
+            <td><span class="status-badge reserved"><span class="dot"></span>Reservert</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" checked /></td>
+            <td class="unit-col">24</td>
+            <td><div class="owner-cell"><div class="owner-name">Johanne Storli</div><div class="owner-meta">Eier siden 2023</div></div></td>
+            <td>Bolig</td>
+            <td>53</td>
+            <td>5 750 000 kr &middot; 2023</td>
+            <td><span class="status-badge ok"><span class="dot"></span>Klar</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Letter preview -->
+    <div class="letter-preview panel">
+      <div class="letter-panel-header">
+        <div class="panel-title">Brev-forhåndsvisning</div>
+        <button class="btn">Rediger mal</button>
+      </div>
+      <div class="letter-tabs">
+        <div class="letter-tab active">Brev</div>
+        <div class="letter-tab">Konvolutt</div>
+        <div class="letter-tab">Mal-variabler</div>
+      </div>
+
+      <div class="letter-page">
+        <div class="from-block">
+          <strong>Kari Nordstrand</strong><br>
+          Privatmegleren Grünerløkka<br>
+          Thorvald Meyers gate 40, 0555 Oslo<br>
+          kari.nordstrand@privatmegleren.no &middot; 404 12 345
+        </div>
+
+        <div class="to-block">
+          <strong>Astrid Berg</strong><br>
+          Thorvald Meyers gate 43, seksjon 1<br>
+          0555 Oslo
+        </div>
+
+        <div class="date">Oslo, 19. april 2026</div>
+
+        <h3>En leilighet i nabolaget ditt er nettopp solgt</h3>
+
+        <p>Hei Astrid,</p>
+
+        <p>Jeg tok nettopp hånd om salget av seksjon 7 i Thorvald Meyers gate 43 — samme sameie som du bor i. Salget gikk over prisantydning, og jeg tenkte du kanskje vil vite hva nabolaget ditt nå prises til.</p>
+
+        <div class="price-highlight">
+          <strong>Solgt 11. april 2026</strong><br>
+          54 m² &middot; 6 450 000 kr &middot; ca. 119 400 kr/m²
+        </div>
+
+        <p>Markedet i Grünerløkka er fortsatt sterkt, særlig for leiligheter i denne størrelsen og bygården din spesielt. Dersom du har tenkt på å selge — nå eller senere — er jeg glad for å gi deg en uforpliktende vurdering av din seksjon.</p>
+
+        <p>Ta kontakt på telefon, SMS eller e-post, eller skann QR-koden under for å booke en 20-minutters prat.</p>
+
+        <div class="signature">
+          Med vennlig hilsen,<br>
+          <strong>Kari Nordstrand</strong><br>
+          Eiendomsmegler MNEF &middot; Privatmegleren Grünerløkka
+        </div>
+
+        <div class="footnote">
+          Du mottar dette brevet fordi du står som hjemmelshaver til en eiendom i samme sameie som den omsatte seksjonen. Vi bruker legitim interesse som behandlingsgrunnlag jf. GDPR art. 6(1)(f) og markedsføringsloven § 13. Du kan reservere deg mot tilsvarende utsendelser på brreg.no/reservasjon. Behandlingsansvarlig: Privatmegleren Grünerløkka.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Compliance summary -->
+  <div class="compliance">
+    <div class="compliance-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M20 6 9 17l-5-5"/>
+      </svg>
+    </div>
+    <div>
+      <strong>Compliance-sjekk fullført.</strong>
+      4 hjemmelshavere ekskludert basert på Reservasjonsregisteret (oppslag 19. apr 2026, 14:02). 2 seksjoner ekskludert manuelt (kjøpers + meglers egen). Behandlingsgrunnlag: legitim interesse. Audit-logg lagret. Forventet portokostnad via Posten Svarput: 486 NOK for 18 brev.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Simple filter chip interaction
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+  // Letter tabs
+  document.querySelectorAll('.letter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.letter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
